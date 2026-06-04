@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Calendar, List, Clock, MessageSquare, Phone, Users, FileText, Star } from 'lucide-react';
-import { recentActivities } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge } from './StatusBadge';
 
 const ALL_ACTIVITIES = [
@@ -25,14 +25,15 @@ const TYPE_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function Activities() {
+  const { recentActivities } = useData();
   const [view, setView] = useState<'list' | 'calendar'>('list');
   const [typeFilter, setTypeFilter] = useState('All');
 
-  const types = ['All', ...Array.from(new Set(ALL_ACTIVITIES.map(a => a.type)))];
-  const filtered = ALL_ACTIVITIES.filter(a => typeFilter === 'All' || a.type === typeFilter);
+  const types = ['All', ...Array.from(new Set(recentActivities.map(a => a.type)))];
+  const filtered = recentActivities.filter(a => typeFilter === 'All' || a.type === typeFilter);
 
   // Group by date
-  const grouped: Record<string, typeof ALL_ACTIVITIES> = {};
+  const grouped: Record<string, typeof recentActivities> = {};
   filtered.forEach(a => {
     if (!grouped[a.date]) grouped[a.date] = [];
     grouped[a.date].push(a);

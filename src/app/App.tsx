@@ -12,6 +12,7 @@ import { Activities } from './components/Activities';
 import { Documents } from './components/Documents';
 import { TeamTasks } from './components/TeamTasks';
 import { Settings } from './components/Settings';
+import { Toaster } from 'sonner';
 
 type Page =
   | 'dashboard' | 'pipeline' | 'due-diligence' | 'ic-review'
@@ -106,6 +107,7 @@ export default function App() {
           {renderContent()}
         </main>
       </div>
+      <Toaster position="top-right" richColors />
     </div>
   );
 }

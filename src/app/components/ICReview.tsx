@@ -4,7 +4,7 @@ import {
   FileText, AlertCircle, MessageSquare, ExternalLink, Send, Paperclip,
   CheckCheck, UserCheck, Calendar, TrendingUp, Flag, AlertTriangle
 } from 'lucide-react';
-import { companies } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge, RiskBadge, ScoreBadge } from './StatusBadge';
 
 interface ICReviewProps {
@@ -177,6 +177,7 @@ function ICStatusBadge({ status }: { status: ICStatus }) {
 }
 
 export function ICReview({ onSelectCompany }: ICReviewProps) {
+  const { companies } = useData();
   const [selectedDealId, setSelectedDealId] = useState<string | null>(IC_DEALS[0]?.id || null);
   const [myVote, setMyVote] = useState<VoteChoice>(null);
   const [myComment, setMyComment] = useState('');

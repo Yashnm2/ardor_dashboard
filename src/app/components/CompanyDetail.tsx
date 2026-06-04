@@ -9,7 +9,8 @@ import {
   PieChart, Rocket, Target, Zap, ShieldCheck, ThumbsUp, ThumbsDown,
   Minus, FileUp, Edit2, Mail, Phone, X
 } from 'lucide-react';
-import { companies, type Founder, type Company } from './mockData';
+import { type Founder, type Company } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge, RiskBadge, ScoreBadge } from './StatusBadge';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { MarketContentEditor } from './MarketContentEditor';
@@ -460,6 +461,7 @@ function PitchDeckCard() {
 // --- Main Component ---
 
 export function CompanyDetail({ companyId, onBack }: CompanyDetailProps) {
+  const { companies } = useData();
   const [activeSection, setActiveSection] = useState('summary');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);

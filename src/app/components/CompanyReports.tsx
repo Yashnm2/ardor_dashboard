@@ -4,7 +4,7 @@ import {
   CheckCircle2, Eye, MoreVertical, ArrowRight, FileEdit, Download,
   Star, ChevronDown, X
 } from 'lucide-react';
-import { companies } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge, RiskBadge } from './StatusBadge';
 
 interface CompanyReportsProps {
@@ -88,6 +88,7 @@ function DDStatusBadge({ status }: { status: string }) {
 }
 
 export function CompanyReports({ onSelectCompany }: CompanyReportsProps) {
+  const { companies } = useData();
   const [searchQuery, setSearchQuery] = useState('');
   const [stageFilter, setStageFilter] = useState('All');
   const [recommendationFilter, setRecommendationFilter] = useState('All');

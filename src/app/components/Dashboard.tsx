@@ -5,7 +5,7 @@ import {
   ExternalLink, Plus
 } from 'lucide-react';
 import { PieChart, Pie, Cell, Tooltip } from 'recharts';
-import { companies, recentActivities, teamTasks } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge, RiskBadge } from './StatusBadge';
 
 interface DashboardProps {
@@ -155,6 +155,7 @@ function CompanyBreakdownChart({ companies }: { companies: any[] }) {
 }
 
 export function Dashboard({ onSelectCompany, onNavigate }: DashboardProps) {
+  const { companies, recentActivities, teamTasks } = useData();
   const activeDeals = companies.filter(c => !['Invested', 'Passed', 'Watchlist'].includes(c.stage));
   const ddDeals = companies.filter(c => c.stage === 'Due Diligence');
   const icDeals = companies.filter(c => c.stage === 'IC Review');

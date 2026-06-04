@@ -4,7 +4,7 @@ import {
   ChevronDown, ChevronRight, Link2, Eye, FileText, MoreVertical, Flag, X, Edit2, StickyNote, History,
   PenLine, MessageCircle, ArrowRight, Bell, UserPlus, FileWarning, BookmarkPlus, Check
 } from 'lucide-react';
-import { companies } from './mockData';
+import { useData } from '../context/DataContext';
 import { QATabContent } from './QATabContent';
 
 interface DueDiligenceProps {
@@ -278,6 +278,7 @@ function RedFlagBadge({ level }: { level: RedFlagLevel }) {
 }
 
 export function DueDiligence({ onSelectCompany }: DueDiligenceProps) {
+  const { companies } = useData();
   const [selectedCompany, setSelectedCompany] = useState('c1');
   const [activeTab, setActiveTab] = useState<DDTab>('requests');
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({

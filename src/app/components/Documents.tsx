@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Upload, Search, AlertTriangle, FileText, FolderOpen } from 'lucide-react';
-import { documents } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge } from './StatusBadge';
 
 const CATEGORIES = [
@@ -19,6 +19,7 @@ const STATUS_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function Documents() {
+  const { documents } = useData();
   const [searchVal, setSearchVal] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');

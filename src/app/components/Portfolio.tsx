@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { TrendingUp, TrendingDown, AlertTriangle, CheckCircle2, DollarSign, Users, Zap } from 'lucide-react';
-import { companies, portfolioUpdates } from './mockData';
+import { portfolioUpdates } from './mockData';
+import { useData } from '../context/DataContext';
 import { StatusBadge, RiskBadge } from './StatusBadge';
 
 interface PortfolioProps {
   onSelectCompany: (id: string) => void;
 }
-
-const portfolio = companies.filter(c => c.stage === 'Invested');
 
 const SUPPORT_TRACKER = [
   { company: 'RetailSense', type: 'Customer Introduction', owner: 'Amara Diallo', contact: 'TotalEnergies SA', date: '2026-05-20', status: 'In Progress', outcome: 'Meeting scheduled June 5', followUp: 'Yes' },
@@ -38,13 +37,16 @@ function KPICard({ label, value, icon, color, sub }: { label: string; value: str
 }
 
 export function Portfolio({ onSelectCompany }: PortfolioProps) {
-  const [selectedCo, setSelectedCo] = useState(portfolio[0]?.id);
+  const { companies } = useData();
+  const portfolio = companies.filter(c => c.stage === 'Invested');
+  const [selectedCo, setSelectedCo] = useState<string | null>(null);
+  const activeCoId = selectedCo || portfolio[0]?.id;
   const [activeTab, setActiveTab] = useState<'overview' | 'updates' | 'support' | 'follow-on'>('overview');
 
-  const activeCompany = portfolio.find(c => c.id === selectedCo);
+  const activeCompany = portfolio.find(c => c.id === activeCoId);
 
   const healthCounts = {
-    Green: portfolio.filter(c => c.healthStatus === 'Green').length,
+    Green: portfolio.filter(c => c.healthStatus === 'Green' || c.healthStatus === undefined).length, // default fallback
     Yellow: portfolio.filter(c => c.healthStatus === 'Yellow').length,
     Red: portfolio.filter(c => c.healthStatus === 'Red').length,
   };

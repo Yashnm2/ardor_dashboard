@@ -3,7 +3,8 @@ import {
   LayoutGrid, List, Plus, Download, Filter, Search, ChevronDown, ArrowUpDown, X, ChevronRight, Save, Bookmark, MoreVertical, Edit2, Trash2, Star,
   FileText, MessageSquare, CheckSquare, ArrowRight, ChevronUp
 } from 'lucide-react';
-import { companies, PIPELINE_STAGES } from './mockData';
+import { PIPELINE_STAGES } from './mockData';
+import { useData } from '../context/DataContext';
 import type { Company, Stage } from './mockData';
 import { StatusBadge, RiskBadge, ScoreBadge, ConvictionDot } from './StatusBadge';
 
@@ -155,6 +156,7 @@ function ExpandableRowDetails({ company, onSelectCompany }: { company: Company; 
 }
 
 export function Pipeline({ onSelectCompany }: PipelineProps) {
+  const { companies } = useData();
   // View and filters
   const [view, setView] = useState<'kanban' | 'table'>('table');
   const [searchVal, setSearchVal] = useState('');

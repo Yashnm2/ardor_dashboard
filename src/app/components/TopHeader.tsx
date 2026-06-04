@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
-import { Search, Bell, ChevronDown } from 'lucide-react';
+import { Search, Bell, ChevronDown, RefreshCw, Database } from 'lucide-react';
+import { useData } from '../context/DataContext';
+import { toast } from 'sonner';
 
 interface TopHeaderProps {
   title: string;
@@ -8,6 +10,22 @@ interface TopHeaderProps {
 
 export function TopHeader({ title, subtitle }: TopHeaderProps) {
   const [searchVal, setSearchVal] = useState('');
+  const { isSyncing, syncWithAirtable, error } = useData();
+  const [syncStatus, setSyncStatus] = useState<string | null>(null);
+
+  const handleSync = async () => {
+    try {
+      setSyncStatus('syncing');
+      const result = await syncWithAirtable();
+      if (result.success) {
+        setSyncStatus('success');
+        toast.success(`Successfully synced ${result.count || ''} startups from Airtable!`);
+      } else {
+        setSyncStatus('failed');
+        toast.error(`Sync failed: ${result.message || 'Unknown error'}`);
+      }
+    } catch (err) {}
+  };
 
   return (
     <header className="h-[60px] bg-white border-b border-gray-100 flex items-center justify-between px-6" style={{ fontFamily: 'Inter, sans-serif' }}>
@@ -17,6 +35,32 @@ export function TopHeader({ title, subtitle }: TopHeaderProps) {
       </div>
 
       <div className="flex items-center gap-3">
+        {/* Database Health & Sync Button */}
+        <div className="flex items-center gap-2 border-r border-gray-100 pr-3">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500 mr-1 bg-gray-50 px-2 py-1 rounded-lg border border-gray-100">
+            <Database size={12} className={error ? 'text-red-500' : 'text-green-600'} />
+            <span className={error ? 'text-red-600' : 'text-green-700'}>
+              {error ? 'DB Err' : 'Connected'}
+            </span>
+          </div>
+
+          <button
+            onClick={handleSync}
+            disabled={isSyncing}
+            className={`flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all ${
+              isSyncing 
+                ? 'bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed'
+                : 'bg-white border-gray-200 text-[#005128] hover:bg-green-50/20 hover:border-green-300'
+            }`}
+          >
+            <RefreshCw 
+              size={12} 
+              className={`transition-transform duration-1000 ${isSyncing ? 'animate-spin' : ''}`} 
+            />
+            <span>{isSyncing ? 'Syncing...' : 'Sync Airtable'}</span>
+          </button>
+        </div>
+
         {/* Search */}
         <div className="relative">
           <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
