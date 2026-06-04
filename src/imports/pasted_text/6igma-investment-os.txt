@@ -1,0 +1,730 @@
+Design a premium internal web dashboard for a venture capital firm called 6igma Ventures. The product name is “6igma Investment OS”.
+
+This is an internal platform for the investment team to manage deal pipeline, portfolio companies, due diligence, IC review, documents, meetings, tasks, and post-investment activities.
+
+The most important design goal: when the team opens the dashboard, they should understand the whole investment picture at one glance.
+
+The product should not look like a generic sales CRM. It should feel like a modern VC investment command center: structured, clean, decision-oriented, premium, and easy to scan.
+
+Use 6igma brand colors:
+* Deep green: #005128
+* Purple: #7030A0
+* Background: #F8F9FB or clean white
+* Text: dark navy / charcoal
+* Use green for positive/on-track status
+* Use purple for strategic/IC/high-priority actions
+* Use yellow for watch/pending
+* Use red for risk/blocked
+* Use grey for archived/passed
+
+Design style:
+* Premium VC / private market intelligence dashboard
+* Clean and modern
+* Dense but readable
+* Strong visual hierarchy
+* Rounded cards
+* Soft shadows
+* Clear status badges
+* Minimal clutter
+* Easy table scanning
+* Excellent spacing
+* Professional typography
+* Desktop-first design, 1440px width
+* Use a left sidebar navigation
+* Use a top header with global search, notifications, and user profile
+* Make the UI feel like an investment operating system, not a startup CRM
+
+Create a complete Figma design with multiple screens, reusable components, and a consistent design system.
+
+Main navigation sidebar:
+1. Dashboard
+2. Pipeline
+3. Due Diligence
+4. IC Review
+5. Portfolio
+6. Investment Activities
+7. Company Reports
+8. Documents
+9. Team Tasks
+10. Settings
+
+The sidebar should be compact, icon-based, and easy to navigate. The active page should be highlighted using purple or green.
+
+Create the following screens:
+
+SCREEN 1 — Main Dashboard / Investment Overview
+
+This is the executive overview page. It should allow the investment team to see the full picture quickly.
+
+Top section:
+Create summary KPI cards:
+* Active Deals
+* Deals in Due Diligence
+* Deals for IC Review
+* Portfolio Companies
+* Follow-ups Overdue
+* Missing Documents
+* High Conviction Deals
+* Watchlist / Passed Deals
+
+Each card should include:
+* Main number
+* Small trend indicator
+* Status color
+* Small icon
+* Clickable feel
+
+Below the cards, create these dashboard sections:
+
+1. Investment Funnel Overview
+Show deal count by stage:
+* Sourced
+* Intro Call
+* Pre-Memo
+* Group Call
+* Due Diligence
+* IC Review
+* Term Negotiation
+* Committed
+* Invested
+* Passed
+* Watchlist
+
+Use a clean horizontal funnel or stage progression bar.
+
+2. Priority Deals
+Create a list or card grid showing the top deals that need attention.
+Each deal card should show:
+* Company name
+* Sector
+* Market
+* Current stage
+* Deal owner
+* Next action
+* Due date
+* Conviction score
+* Risk level
+* Last interaction date
+
+3. Portfolio Snapshot
+Show invested companies with:
+* Company name
+* Sector
+* Investment date
+* Ownership %
+* Latest revenue
+* Runway
+* Last update received
+* Health status: Green / Yellow / Red
+* Next support action
+
+4. Activity Timeline
+Show recent activities:
+* New deal added
+* Meeting completed
+* DD document uploaded
+* IC memo updated
+* Follow-up sent
+* Portfolio update received
+* Task overdue
+
+5. Risk & Alert Panel
+Show alerts:
+* Missing documents
+* Overdue founder follow-ups
+* DD blockers
+* IC memo pending review
+* Portfolio update missing
+* Runway below 6 months
+
+The dashboard should be highly visual but not noisy.
+
+SCREEN 2 — Pipeline Kanban View
+
+Create a pipeline page with a toggle between Kanban View and Table View.
+
+Design the Kanban view with columns:
+1. Sourced
+2. Intro Call
+3. Pre-Memo
+4. Group Call
+5. Due Diligence
+6. IC Review
+7. Term Negotiation
+8. Committed
+9. Invested
+10. Watchlist
+11. Passed
+
+Each company card should show:
+* Company logo placeholder
+* Company name
+* One-line description
+* Sector
+* Geography / market served
+* Funding stage
+* Amount raising
+* Current stage
+* 6igma fit score
+* Conviction level
+* Risk badge
+* Web3/Crypto flag: Yes / No / Unclear
+* Deal owner avatar
+* Last touch date
+* Next step
+
+Cards should use status badges and feel draggable.
+
+Add filter controls at the top:
+* Sector
+* Geography
+* Stage
+* Deal owner
+* Risk level
+* Priority
+* Web3/Crypto flag
+* Search company
+
+SCREEN 3 — Pipeline Table View
+
+Create a dense but readable table view for pipeline management.
+
+Table columns:
+* Company
+* Sector
+* Industry
+* Market served
+* HQ
+* Operating geography
+* Founded year
+* Funding status
+* Current stage
+* Round size
+* Valuation / SAFE cap
+* 6igma allocation
+* Lead investor
+* Existing investors
+* Revenue / traction
+* Business model
+* Founder score
+* Product score
+* Market score
+* Traction score
+* Overall score
+* Risk level
+* Web3/Crypto related?
+* Deal owner
+* Next step
+* Due date
+* Last updated
+* Status
+
+Top controls:
+* Global search
+* Advanced filters
+* Sort
+* Export CSV button
+* Add company button
+* Toggle between Kanban and Table
+
+The table should be investor-friendly, clean, and easy to scan.
+
+SCREEN 4 — Company Detail / Investment Report Page
+
+When a user clicks a company, open a full company profile page. This page should look like a private market intelligence report and investment memo workspace.
+
+Top header:
+* Company logo
+* Company name
+* Website
+* Sector
+* HQ
+* Market served
+* Current investment stage
+* Deal owner
+* Last updated
+* Priority level
+* Overall score
+* Recommendation: Proceed / Watch / Pass / Invested
+
+Quick action buttons:
+* Add meeting note
+* Upload document
+* Create DD task
+* Generate memo
+* Move stage
+* Add follow-up
+* Mark for IC
+* Export report
+
+Add a left or top tab structure inside the company page:
+1. Summary
+2. Problem & Solution
+3. Market
+4. Business Model
+5. Traction
+6. GTM
+7. Team
+8. Technology
+9. Financials
+10. Deal Terms
+11. Due Diligence
+12. Risks
+13. Scorecard
+14. Meetings
+15. Documents
+16. IC Review
+17. Next Steps
+
+Company Summary tab should include:
+* TLDR Investment View
+* What the company does
+* Customer pain point
+* Product solution
+* Target customers
+* Current traction
+* Why now
+* Why 6igma may be interested
+* Key concerns
+* Current recommendation
+
+Add a Company Lifecycle Timeline showing:
+* Date sourced
+* Intro call completed
+* Pre-memo created
+* Group call completed
+* DD started
+* DD completed
+* IC reviewed
+* IC decision
+* Investment signed
+* First portfolio update
+* Latest portfolio update
+
+SCREEN 5 — Dedicated Due Diligence Workspace
+
+Create a separate Due Diligence workspace for active DD deals.
+
+Top KPI cards:
+* Companies in DD
+* DD tasks completed
+* DD tasks overdue
+* Documents missing
+* Red flag issues
+* Deals ready for IC
+* Founder follow-ups pending
+
+Below that, create a DD company list/table with:
+* Company name
+* Sector
+* DD start date
+* DD owner
+* DD progress %
+* Main open issues
+* Missing documents
+* Risk level
+* Target IC date
+* Status: On Track / Delayed / Blocked / Ready for IC
+
+Create a DD checklist module with categories:
+1. Corporate & Legal
+2. Cap Table
+3. Financials
+4. Revenue & Customers
+5. Bank Statements
+6. Product & Technology
+7. Data / AI / Security
+8. Compliance & Regulatory
+9. Employment Contracts
+10. IP Assignments
+11. Customer Contracts
+12. Tax Documents
+13. Founder References
+14. Commercial Pipeline
+15. Fundraising Documents
+
+Each DD checklist row should show:
+* Item name
+* Status: Not Requested / Requested / Received / Reviewed / Issue Found / Cleared
+* Owner
+* Due date
+* Uploaded file
+* Notes
+* Risk level
+* Follow-up question
+
+Add a DD Risk Tracker table:
+* Risk category
+* Specific issue
+* Evidence
+* Impact: High / Medium / Low
+* Mitigation
+* Owner
+* Status
+* Blocks IC? Yes / No
+
+Add a DD Summary Output card:
+* Key findings
+* Key risks
+* Open questions
+* Missing documents
+* Founder explanations
+* Investment team view
+* Recommendation: Proceed to IC / Continue DD / Pause / Pass
+
+SCREEN 6 — Dedicated IC Review Workspace
+
+Create a separate IC Review workspace for deals ready for investment committee.
+
+Top KPI cards:
+* Deals ready for IC
+* IC memos in progress
+* IC memos pending partner review
+* IC meetings scheduled
+* Deals approved
+* Deals rejected
+* Deals requiring more DD
+
+Create an IC deal list with:
+* Company name
+* IC meeting date
+* Memo status
+* Deal owner
+* Partner reviewer
+* Proposed allocation
+* Round size
+* Valuation / SAFE cap
+* Main investment thesis
+* Main risks
+* Current recommendation
+* Decision status
+
+Create an IC Memo Workspace layout with sections:
+1. Executive Summary
+2. Company Overview
+3. Problem
+4. Solution
+5. Market Opportunity
+6. Business Model
+7. Traction
+8. GTM
+9. Team
+10. Technology / Defensibility
+11. Financials
+12. Deal Terms
+13. Due Diligence Findings
+14. Key Risks & Mitigations
+15. Exit Potential
+16. 6igma Strategic Value-Add
+17. Investment Scorecard
+18. Final Recommendation
+
+Create an IC Decision Panel:
+* Decision: Approve / Reject / More DD Needed / Watchlist
+* Approved allocation
+* Investment instrument
+* Conditions before signing
+* Required follow-ups
+* Partner comments
+* Final decision date
+* Decision owner
+
+Create an IC Debate Notes section:
+* Key supporting arguments
+* Key concerns
+* Partner questions
+* Founder follow-up items
+* Conditions precedent
+* Final IC view
+
+SCREEN 7 — Portfolio / Post-Investment Workspace
+
+Create a dedicated Portfolio workspace for companies after investment.
+
+This section should not look like the pipeline. It should focus on monitoring, support, value creation, risk management, founder relationship, and follow-on investment decisions.
+
+Top KPI cards:
+* Total portfolio companies
+* Active portfolio companies
+* Companies with latest updates received
+* Companies missing monthly updates
+* Companies with runway below 6 months
+* Companies fundraising now
+* Companies needing support
+* Portfolio health: Green / Yellow / Red
+
+Create a portfolio company table/card grid showing:
+* Company name
+* Sector
+* Geography
+* Investment date
+* Amount invested
+* Ownership %
+* Entry valuation
+* Latest valuation
+* Latest revenue
+* Growth rate
+* Burn rate
+* Runway
+* Cash balance
+* Last investor update
+* Health status
+* Next support action
+
+Create a portfolio company detail page with sections:
+1. Original Investment Thesis
+2. Entry Valuation & Ownership
+3. Original IC Decision Summary
+4. Current Business Performance
+5. Revenue & Growth Tracking
+6. Cash, Burn & Runway
+7. Customer / Product Updates
+8. Team Updates
+9. Fundraising Updates
+10. Key Risks
+11. Support Needed from 6igma
+12. Introductions Made
+13. Founder Well-being / Leadership Notes
+14. Board / Observer Notes
+15. Monthly Investor Updates
+16. Exit / Follow-on Potential
+
+Create a Monthly Update Tracker:
+* Month
+* Revenue
+* MoM growth
+* Cash balance
+* Burn rate
+* Runway
+* Key wins
+* Key challenges
+* Hiring updates
+* Product updates
+* Fundraising status
+* Support needed
+* Health status
+* Notes from 6igma team
+
+Create a Portfolio Support Tracker:
+* Related company
+* Support type
+* Owner
+* Contact introduced
+* Date
+* Status
+* Outcome
+* Follow-up needed
+
+Support types:
+* Bank introduction
+* Investor introduction
+* Customer introduction
+* Market entry support
+* Hiring support
+* Fundraising support
+* Strategic advisory
+* Founder well-being support
+* Partnership support
+
+Create a Follow-on Investment Tracker:
+* Company
+* Current round
+* New valuation
+* Existing ownership
+* Proposed follow-on amount
+* Pro-rata rights
+* Performance since investment
+* Recommendation: Follow-on / Hold / No follow-on
+
+SCREEN 8 — Investment Activities Page
+
+Create a page to manage all investment team activities.
+
+Track activity types:
+* Founder meetings
+* Intro calls
+* Group calls
+* DD calls
+* IC meetings
+* Partner reviews
+* Follow-ups
+* Document requests
+* Memo drafting
+* Portfolio support
+* Investor update reviews
+
+Create both calendar-style and list-style views.
+
+Each activity should show:
+* Title
+* Related company
+* Activity type
+* Owner
+* Participants
+* Date
+* Status
+* Priority
+* Notes
+* Next action
+
+SCREEN 9 — Documents Page
+
+Create a document management page.
+
+Show documents by:
+* Company
+* Document category
+* Upload date
+* Review status
+* Owner
+* Related DD item
+* Risk flag
+
+Document categories:
+* Pitch deck
+* Financial statements
+* Bank statements
+* Cap table
+* Corporate documents
+* Customer contracts
+* Employment agreements
+* IP assignments
+* Product documents
+* Compliance documents
+* Tax documents
+* Investor updates
+* Legal documents
+
+Status:
+* Uploaded
+* Pending Review
+* Reviewed
+* Issue Found
+* Cleared
+* Missing
+
+SCREEN 10 — Team Tasks Page
+
+Create a task management page for the investment team.
+
+Task fields:
+* Task name
+* Related company
+* Stage
+* Owner
+* Due date
+* Priority
+* Status
+* Notes
+
+Task statuses:
+* Not started
+* In progress
+* Waiting on founder
+* Blocked
+* Completed
+
+Add filters:
+* My tasks
+* Overdue
+* Due this week
+* By company
+* By stage
+* By owner
+* By priority
+
+DESIGN SYSTEM REQUIREMENTS
+
+Create reusable components:
+* Sidebar
+* Top navigation bar
+* KPI cards
+* Company cards
+* Kanban cards
+* Status badges
+* Risk badges
+* Score badges
+* Tables
+* Filter bars
+* Search bar
+* Tabs
+* Timeline
+* Checklist rows
+* Task rows
+* Alert cards
+* Report section cards
+* Modal windows
+* Empty states
+* Buttons
+* Dropdown menus
+
+Typography:
+* Use a modern sans-serif font
+* Large page titles
+* Clear section headers
+* Compact table text
+* Strong number hierarchy for KPI cards
+
+Buttons:
+* Primary button: purple #7030A0
+* Secondary button: green #005128
+* Neutral button: light grey
+* Danger button: red
+
+Status badge examples:
+* On Track
+* Delayed
+* Blocked
+* Ready for IC
+* High Priority
+* Watchlist
+* Passed
+* Invested
+* Missing Docs
+* Red Flag
+* Founder Follow-up
+* Partner Review
+* Approved
+* More DD Needed
+
+OVERALL UX PRINCIPLE
+
+The product should help the team move from:
+Scattered information → structured conviction → faster investment decision.
+
+Every screen should help answer:
+* What matters?
+* What changed?
+* What is risky?
+* What needs action?
+* Who owns the next step?
+* Should we proceed, watch, pass, or invest?
+
+Do not design this as an LP fundraising CRM.
+Do not focus on fundraising from LPs.
+Focus only on:
+* Deal pipeline
+* Portfolio management
+* Due diligence
+* IC workflow
+* Investment activities
+* Documents
+* Team tasks
+* Post-investment monitoring
+
+Create a polished, clickable, prototype-ready Figma design with realistic sample data for 8–12 fictional companies across fintech, applied AI, insurtech, retail technology, enterprise SaaS, healthtech, and climate infrastructure.
+
+Use realistic VC-style dummy data, including:
+* Company names
+* Sectors
+* Stages
+* Markets
+* Funding rounds
+* Scores
+* Risk levels
+* Deal owners
+* DD statuses
+* IC statuses
+* Portfolio health
+
+The final design should feel like a premium internal investment operating system for a professional VC firm. Make the design less like a generic CRM and more like a private market intelligence command center for VC investors. Prioritize fast scanning, decision-making, risk visibility, and stage-specific workflows.
